@@ -1,30 +1,28 @@
-# G7_CS108-OOP-inventory-management-system
+# G7 Toy Store Inventory Management System
 
-## Person A: Data classes (model)
+Final project for CS 108 (Object-Oriented Programming), Group 7.
 
--Product abstract class: private fields and validation in the setters and constructor (no negative price, stock never below 0)
+This is an inventory system for a small toy store. The store sells action figures, board games, LEGO sets and some snacks at the counter. You can add products, update or delete them, search, record stock coming in and going out, and see reports. It also warns you when an item is running low.
 
--3 subclasses using super(...), each with its own extra field, plus the overridden methods
-StockTransaction class
+## Features
+- Add, view, search, update and delete products
+- Stock in and stock out
+- Low stock alerts
+- Sort by name, price or quantity
+- Summary report
+- Transaction history
+- Input validation so the program doesn't crash on wrong input
+- Starts with 11 sample products
 
--8+ sample products
+## Folders
+- `src/model` - Product and the category classes (ActionFigure, BoardGame, BuildingSet, Snack), plus StockTransaction
+- `src/inventory` - Inventory class, where all the logic is
+- `src/gui` - the Swing GUI
 
--When finished, A has the lightest load, so A also takes sort and the summary report inside Inventory
+## How to run
+You need Java 17 or newer. Open the project in VS Code (with the Java extension), go to `src/gui/InventoryGUI.java` and click Run.
 
-## Person B: Inventory logic (heavy part)
-
--Product array: add (reject duplicate IDs, handle a full array), find, search, update, delete (shift elements so there are no gaps or nulls)
-
--Stock in/out: refuse a stock-out larger than the quantity, record a StockTransaction for every change, show the low-stock warning
-
--The recursive method, e.g. recursive total inventory value or recursive search
-
-## Person C: InventoryApp (UI)
-
--Input helpers: readInt, readDouble, readNonEmpty, readYesNo, readMenuChoice(min, max). Each must retry on bad input and never crash.
-
--do-while + switch menu covering all 12 features
-
--Aligned table output with printf
-
--C can build all of this against the stubs, so C doesn’t have to wait
+## Members
+- Rei Nathaniel Ricamunda - model classes
+- Rodolfo O. Ludovice III - inventory logic
+- Laurence Adrian Atun - GUI
